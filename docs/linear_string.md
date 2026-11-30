@@ -64,9 +64,17 @@ The effective number of distinct parameters is thus $5$ per string. Assuming low
 
 $$f_n = \frac{(n+1) \sqrt{1 + \beta (n+1)^2}}{\sqrt{1 + \beta}} f_0.$$
 
-With the reduced parameter set, the energy (integrated on the dimensionless domain) writes
+With the reduced parameter set, the dynamics equation writes
 
-$$H = \frac{1}{2} \left(\vert\vert \partial_x u \vert\vert^2_{\frac{f_0^2}{2 (1 + \beta)}} + \vert\vert \partial_x^2 u \vert\vert^2_{\frac{f_0^2 \beta}{\pi^2}} + \vert\vert \partial_t u \vert\vert^2 \right).$$
+$$
+\begin{equation}
+  \left(\partial_t^2 - \frac{4f_0^2}{1 + \beta} \partial_x^2 + \frac{4 f_0^2 \beta}{\pi^2(1 + \beta)} \partial_x^4 \right) u = -2 (\eta_0 - \eta_1 \partial_x^2) \partial_t u + G f_{\rm in},
+\end{equation}
+$$
+
+and the energy (integrated on the dimensionless domain)
+
+$$H = \frac{1}{2} \left(\vert\vert \partial_x u \vert\vert^2_{ \frac{4f_0^2}{1 + \beta}} + \vert\vert \partial_x^2 u \vert\vert^2_{\frac{4 f_0^2 \beta}{\pi^2 (1 + \beta)}} + \vert\vert \partial_t u \vert\vert^2 \right).$$
 
 ## Equivalent decay time
 
@@ -115,3 +123,13 @@ After diagonalizing, the system reduces to a bank of modes. The force-displaceme
 $$H_i (\omega) = G_i \frac{1}{-\omega^2 + i \frac{\omega_i}{Q_i} + \omega_i^2},$$
 
 with $\omega_i$ pulsations corresponding to the harmonic series, and $Q_i = \frac{ \omega_i T_{60}(\omega_i)}{3.45}$.
+
+## Numerical scheme
+
+We use a standard FDTD scheme. It can be written (on the dimensionless equations) as
+
+$$
+\begin{equation}
+A q^{n+1} = B q^n + C q^{n-1} + D f_{\rm in}^n
+\end{equation}
+$$
