@@ -133,3 +133,9 @@ $$
 A q^{n+1} = B q^n + C q^{n-1} + D f_{\rm in}^n
 \end{equation}
 $$
+
+with
+
+$$
+  A = \left(\frac{1}{dt^2} + \frac{\eta_0}{dt}\right) \mathbb{I}, \quad B = \frac{2 \mathbb I}{dt^2} + \frac{4f_0^2}{1+\beta} D^2 -  \frac{4f_0^2 \beta }{\pi^2 (1 + \beta)}D^4 + \frac{2 \eta_1}{dt} D^2 , \quad C = - \left(\frac{1}{dt^2} - \frac{\eta_0}{dt}\right) \mathbb{I} - \frac{2 \eta_1}{dt} D^2
+$$
