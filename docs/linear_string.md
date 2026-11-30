@@ -1,0 +1,93 @@
+---
+icon: simple/markdown
+---
+
+# Single linear string
+
+The string model is a simple one, considering transverse vibrations only, fixed-fixed boundary condition, inharmonicity effect and a 2 parameter loss model (more loss at high frequency).
+
+## Writing with physical parameters
+
+The physical parameters relevant to the model writing are those in the following table.
+
+| Symbol               | Description                    |
+| -------------------- | ------------------------------ |
+| $\rho$               | Density                        |
+| $A$                  | Cross-section area             |
+| $\mu = \rho A$       | Linear mass density            |
+| $T$                  | Tension                        |
+| $E$                  | Young's modulus                |
+| $I= \frac{A}{4 \pi}$ | Moment of Inertia              |
+| $\eta_0$             | First dissipation coefficient  |
+| $\eta_1$             | Second dissipation coefficient |
+| $l_0$                | Length                         |
+
+Using these parameters, the dynamics of the transverse displacement $u$ writes as
+
+$$
+\begin{equation}
+\left(\mu \partial_t^2 - T \partial_x^2 + EI \partial_x^4 \right) u = -2 \mu (\eta_0 - \eta_1 \partial_x^2) \partial_t u + f_{\rm in},
+\end{equation}
+$$
+
+with $f_{\rm in}$ a distributed linear force density. The dynamics fulfill the power balance
+
+$$
+\begin{equation}
+\frac{\rm d}{\rm dt} H + P_{\rm diss} + P_{\rm ext} =  0,
+\end{equation}
+$$
+
+with
+
+$$
+\begin{align*}
+& H = \frac{1}{2} \left(\vert\vert \partial_x u \vert\vert^2_T + \vert\vert \partial_x^2 u \vert\vert^2_{EI} + \vert\vert \partial_t u \vert\vert^2_{\mu}\right), \\
+& P_{\rm diss} = - 2 \mu \left( \vert\vert \partial_t u \vert\vert^2_{\eta_0} + \vert\vert \partial_x \partial_t u \vert\vert^2_{\eta_1}\right),                  \\
+& P_{\rm ext} = <\partial_t u, f_{\rm in}>.
+\end{align*}
+$$
+
+## Dimensionless writing
+
+The parameter set can be reduced to the following table, considering that the string is of unit length (dimensionless spatial coordinates).
+
+| Symbol   | Description                    | Value                                                   |
+| -------- | ------------------------------ | ------------------------------------------------------- |
+| $f_0$    | Fundamental frequency          | $\frac{1}{2 L_0} \sqrt{\frac{T}{\mu}} \sqrt{1 + \beta}$ |
+| $\beta$  | Inharmonicity level            | $\frac{\pi^2 EI}{Tl_0^2}$                               |
+| $G$      | Input force gain               | $\frac{1}{\mu}$                                         |
+| $\eta_0$ | First dissipation coefficient  | $\eta_0$                                                |
+| $\eta_1$ | Second dissipation coefficient | $\eta_1$                                                |
+
+The effective number of distinct parameters is thus $5$ per string. Assuming low losses, the series of eigenfrequencies is
+
+$$f_n = \frac{(n+1) \sqrt{1 + \beta (n+1)^2}}{\sqrt{1 + \beta}} f_0.$$
+
+With the reduced parameter set, the energy (integrated on the dimensionless domain) writes
+
+$$H = \frac{1}{2} \left(\vert\vert \partial_x u \vert\vert^2_{\frac{f_0^2}{2 (1 + \beta)}} + \vert\vert \partial_x^2 u \vert\vert^2_{\frac{f_0^2 \beta}{\pi^2}} + \vert\vert \partial_t u \vert\vert^2 \right).$$
+
+## Equivalent decay time
+
+The equivalent decay time can be written as function of frequency as
+
+$$T_{60} (\omega) = \frac{6.9}{\eta(\omega)}, \quad \eta(\omega) = \eta_0 + \eta_1 \zeta(\omega), \quad \zeta(\omega) = \frac{\pi^2}{2 \beta} \left(-1 + \sqrt{1 + \frac{\beta(1 + \beta)}{\pi^2 f_0^2} \omega^2}\right).$$
+
+The equivalent decay time at $0$ Hz is dependent only on the value of $\eta_0$, as $T_{60} (0) = \frac{6.9}{\eta_0}$. To build a second "brightness" type control parameter $\gamma$, "orthogonal" to $T_{60} (0)$, the following definition is proposed,
+
+$$\gamma = \frac{1}{1 + \left(\frac{1}{T_{60} (1000)} - \frac{1}{T_{60} (0)}\right)} = \frac{1}{1 + \frac{\eta_1 \zeta(\omega_c)}{6.9}},$$
+
+where $\omega_c$ is a chosen characteristic pulsation. Inverting the relation gives the value of $\eta_1$ as a function of $\gamma$:
+
+$$\eta_1 = \left(\frac{1}{\gamma} - 1\right) \frac{6.9}{\zeta(\omega_c)}.$$
+
+## Transfer function
+
+After diagonalizing, the system reduces to a bank of modes. The force-displacement transfer function then corresponds to a bank of second order lowpass filters
+
+$$H_i (\omega) = G_i \frac{1}{-\omega^2 + i \frac{\omega_i}{Q_i} + \omega_i^2},$$
+
+with $\omega_i$ pulsations corresponding to the harmonic series, and $Q_i = \frac{ \omega_i T_{60}(\omega_i)}{3.45}$.
+
+<!-- # Rattle -->
