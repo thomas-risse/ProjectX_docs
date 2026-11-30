@@ -1,5 +1,5 @@
 [project]
-site_url = "https://www.example.com/"
+site_url = "https://thomas-risse.github.io/ProjectX_docs/"
 site_name = "Project X"
 # site_description = "Your project description"
 site_author = "Thomas Risse"
@@ -122,3 +122,7 @@ pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
+
+[project.plugins.mkdocs-audio]
+enabled = true
+audio_type = "wav"
