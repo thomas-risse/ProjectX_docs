@@ -147,11 +147,57 @@ $$
 The above has been written for a single mode. If modes are excited well below their caracteristic pulsation, the gain tends toward the DC gain $\frac{A_i}{\omega_i^2}$. For high quality factors, the DC gain is negligible in front of the gain at resonance.
 Also, from our model, $Q \propto \omega$ (in the "brightess" scenario, $\eta_1 = 0$) and ${\rm abs}(H_i(\omega_i)) \propto \frac{1}{\omega_i}$. The amplitude of $A_i$ mainly depends on the spatial extent of the excitation force. For pointwise excitation and listening positions, $A_i$ is equal to the product of the evaluation of the correponding modal shapes at excitation and listening positions. This quantity is upper bounded by $1$.
 
-From the previous consideration, and under a sustained excitation of amplitude $1$, the output displacement can be normalized using the quantity
+From the previous consideration, and under a sustained excitation of amplitude $1$ close to the resonances of the system, the output displacement can be normalized using the quantity
 
 $$
-  \overline{H_0} = \frac{\omega_0^2}{Q_0}.
+  \overline{A_0} = \frac{\omega_0^2}{Q_0}.
 $$
+
+This type of normalization works in resonator use cases. However, for short impulse excitations, it results in too small output levels.
+
+For impulse excitations of short duration (when compared to the decay time), the following approach can be used. Rewriting the transfer function for a single mode
+as an equivalent 1 d.o.f. dynamical system gives
+
+$$
+\begin{equation}
+  \ddot q_i + \frac{\omega_i}{Q_i}\dot q_i + \omega_i^2 q_i = A_i,
+\end{equation}
+$$
+
+for which the unit impulse reponse is
+
+$$
+\begin{equation}
+  h(t) =
+  \begin{cases}
+  \frac{A_i}{\omega_d} e^{-\frac{\omega_i t}{2 Q_i}} sin (\omega_d t) & \text{if $t>0$}, \\
+  0 & \text{otherwise}, \\
+  \end{cases}
+\end{equation}
+$$
+
+where $\omega_d = \omega_i \sqrt{1 - \frac{1}{4 Q_i^2}}$ is the damping modified angular frequency. Under the assuption that $Q\gg 1$, then $\omega_d \approx \omega_i$ (which is used in the following).
+Then for any input signal $u(t)$, the displacement can be expressed by the convolution
+
+$$
+ q(t) = \int_0^t u(\tau) h(t - \tau) d\tau.
+$$
+
+For an impulse of duration $T$, the displacement for $t> T$ is approximated as (by neglecting the amplitude decay during the impulse, motivated by $Q\gg 1$)
+
+$$
+\begin{align}
+  q(t) &= A_i \int_0^T u(\tau) \frac{1}{\omega_d} e^{-\frac{\omega_i}{2 Q_i}} sin (\omega_d t) d\tau, \\
+  &= \frac{A_i}{\omega_d} \int_0^T u(\tau) e^{-\frac{\omega_i (t-\tau)}{2 Q_i}} e^{i (\omega_d (t-\tau) + \frac{\pi}{2})} d\tau, \\
+  &\approx \frac{A_i}{\omega_i}  e^{i (\omega_i t + \frac{\pi}{2})} \int_0^T u(\tau) e^{- i \omega_i \tau} d\tau \; e^{-\frac{\omega_i (t)}{2 Q_i}}.
+\end{align}
+$$
+
+For $t> T$, $q$ is thus a decaying sinusoid with initial amplitude
+
+$$ \frac{A_i}{\omega_i}  \int_0^T u(\tau) e^{- i \omega_i \tau} d\tau = \frac{A_i \vert U(\omega_i) \vert}{\omega_i},$$
+
+with $\vert U(\omega_i) \vert$ the fourier transform of the input impulse at the resonance frequency of the system.
 
 ## Numerical scheme
 
