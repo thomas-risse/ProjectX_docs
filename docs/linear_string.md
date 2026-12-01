@@ -78,9 +78,15 @@ $$H = \frac{1}{2} \left(\vert\vert \partial_x u \vert\vert^2_{ \frac{4f_0^2}{1 +
 
 ## Equivalent decay time
 
+From a strudy in the Fourier domain, one can show that the system follows an exponential decay of form $A(t, \omega) = A_0 e^{-\eta(\omega) t}$ with
+
+$$
+  \eta(\omega) = \eta_0 + \eta_1 \zeta(\omega), \quad \zeta(\omega) = \frac{\pi^2}{2 \beta} \left(-1 + \sqrt{1 + \frac{\beta(1 + \beta)}{\pi^2 f_0^2} \omega^2}\right).
+$$
+
 The equivalent decay time can be written as function of frequency as
 
-$$T_{60} (\omega) = \frac{6.9}{\eta(\omega)}, \quad \eta(\omega) = \eta_0 + \eta_1 \zeta(\omega), \quad \zeta(\omega) = \frac{\pi^2}{2 \beta} \left(-1 + \sqrt{1 + \frac{\beta(1 + \beta)}{\pi^2 f_0^2} \omega^2}\right).$$
+$$T_{60} (\omega) = \frac{3 {\rm ln}(10)}{\eta(\omega)} \approx \frac{6.9}{\eta(\omega)}.$$
 
 The equivalent decay time at $0$ Hz is dependent only on the value of $\eta_0$, as $T_{60} (0) = \frac{6.9}{\eta_0}$. To build a second "brightness" type control parameter $\gamma$, "orthogonal" to $T_{60} (0)$, the following definition is proposed,
 
@@ -120,9 +126,32 @@ Log scaling seems to be the best option to get a rather linear feeling on modula
 
 After diagonalizing, the system reduces to a bank of modes. The force-displacement transfer function then corresponds to a bank of second order lowpass filters
 
-$$H_i (\omega) = G_i \frac{1}{-\omega^2 + i \frac{\omega_i}{Q_i} + \omega_i^2},$$
+$$H_i (\omega) = A_i \frac{1}{-\omega^2 + i \frac{\omega_i}{Q_i} + \omega_i^2},$$
 
-with $\omega_i$ pulsations corresponding to the harmonic series, and $Q_i = \frac{ \omega_i T_{60}(\omega_i)}{3.45}$.
+with $\omega_i$ pulsations corresponding to the harmonic series, and $Q_i = \frac{\omega_i}{2 \eta(\omega_i)} = \frac{\pi f_i}{\eta(\omega_i)}$.
+
+The magnitude may be written as
+
+$$
+\begin{equation}
+{\rm abs} (H_i(\omega)) = \frac{A_i}{\sqrt{\left(\omega_0^2 - \omega^2\right)^2 + \left(\frac{\omega_0\omega}{Q_0}\right)^2}}.
+\end{equation}
+$$
+
+The maximum amplitude appears at resonance $\omega = \omega_i$ and is
+
+$$
+  {\rm abs} (H_i(\omega_i)) = \frac{A_i Q_i}{\omega_i^2}.
+$$
+
+The above has been written for a single mode. If modes are excited well below their caracteristic pulsation, the gain tends toward the DC gain $\frac{A_i}{\omega_i^2}$. For high quality factors, the DC gain is negligible in front of the gain at resonance.
+Also, from our model, $Q \propto \omega$ (in the "brightess" scenario, $\eta_1 = 0$) and ${\rm abs}(H_i(\omega_i)) \propto \frac{1}{\omega_i}$. The amplitude of $A_i$ mainly depends on the spatial extent of the excitation force. For pointwise excitation and listening positions, $A_i$ is equal to the product of the evaluation of the correponding modal shapes at excitation and listening positions. This quantity is upper bounded by $1$.
+
+From the previous consideration, and under a sustained excitation of amplitude $1$, the output displacement can be normalized using the quantity
+
+$$
+  \overline{H_0} = \frac{\omega_0^2}{Q_0}.
+$$
 
 ## Numerical scheme
 
