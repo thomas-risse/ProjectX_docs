@@ -124,6 +124,8 @@ Log scaling seems to be the best option to get a rather linear feeling on modula
 
 ## Transfer function
 
+### Modal decomposition
+
 After diagonalizing, the system reduces to a bank of modes. The force-displacement transfer function then corresponds to a bank of second order lowpass filters
 
 $$H_i (\omega) = A_i \frac{1}{-\omega^2 + i \frac{\omega_i}{Q_i} + \omega_i^2},$$
@@ -144,6 +146,8 @@ $$
   {\rm abs} (H_i(\omega_i)) = \frac{A_i Q_i}{\omega_i^2}.
 $$
 
+### Resonator use case (sustained excitation close to mode frequencies)
+
 The above has been written for a single mode. If modes are excited well below their caracteristic pulsation, the gain tends toward the DC gain $\frac{A_i}{\omega_i^2}$. For high quality factors, the DC gain is negligible in front of the gain at resonance.
 Also, from our model, $Q \propto \omega$ (in the "brightess" scenario, $\eta_1 = 0$) and ${\rm abs}(H_i(\omega_i)) \propto \frac{1}{\omega_i}$. The amplitude of $A_i$ mainly depends on the spatial extent of the excitation force. For pointwise excitation and listening positions, $A_i$ is equal to the product of the evaluation of the correponding modal shapes at excitation and listening positions. This quantity is upper bounded by $1$.
 
@@ -154,6 +158,8 @@ $$
 $$
 
 This type of normalization works in resonator use cases. However, for short impulse excitations, it results in too small output levels.
+
+### Impulse driven use case
 
 For impulse excitations of short duration (when compared to the decay time), the following approach can be used. Rewriting the transfer function for a single mode
 as an equivalent 1 d.o.f. dynamical system gives
@@ -187,7 +193,7 @@ For an impulse of duration $T$, the displacement for $t> T$ is approximated as (
 
 $$
 \begin{align}
-  q(t) &= A_i \int_0^T u(\tau) \frac{1}{\omega_d} e^{-\frac{\omega_i}{2 Q_i}} sin (\omega_d t) d\tau, \\
+  q(t) &= A_i \int_0^T u(\tau) \frac{1}{\omega_d} e^{-\frac{\omega_i (t- \tau)}{2 Q_i}} sin (\omega_d t) d\tau, \\
   &= \frac{A_i}{\omega_d} \int_0^T u(\tau) e^{-\frac{\omega_i (t-\tau)}{2 Q_i}} e^{i (\omega_d (t-\tau) + \frac{\pi}{2})} d\tau, \\
   &\approx \frac{A_i}{\omega_i}  e^{i (\omega_i t + \frac{\pi}{2})} \int_0^T u(\tau) e^{- i \omega_i \tau} d\tau \; e^{-\frac{\omega_i (t)}{2 Q_i}}.
 \end{align}
@@ -198,6 +204,52 @@ For $t> T$, $q$ is thus a decaying sinusoid with initial amplitude
 $$ \frac{A_i}{\omega_i}  \int_0^T u(\tau) e^{- i \omega_i \tau} d\tau = \frac{A_i \vert U(\omega_i) \vert}{\omega_i},$$
 
 with $\vert U(\omega_i) \vert$ the fourier transform of the input impulse at the resonance frequency of the system.
+
+### Fourier transform of the struck-like impulse
+
+A (normalized) struck-like force impulse of duration $T$ writes
+
+$$
+\begin{equation}
+  u(t) =
+  \begin{cases}
+  1 - cos\left(2 \pi \frac{t}{T}\right) & \text{if $0<t<T$}, \\
+  0 & \text{otherwise}. \\
+  \end{cases}
+\end{equation}
+$$
+
+The fourier transform of the pulse at a frequency $\omega_0$ writes
+
+$$
+\begin{align*}
+  U(\omega_0) &= \int_0^T \left(1 - cos\left(2 \pi \frac{t}{T}\right)\right) e^{- i \omega_0 \tau} d\tau, \\
+  &= \frac{1 - e^{-i\omega_0 T}}{i}\left(\frac{1}{\omega_0} - \frac{1}{2 \left(\omega_0 -\frac{2 \pi}{T}\right)} - \frac{1}{2 \left(\omega_0 + \frac{2 \pi}{T}\right)}  \right), \\
+  & = \frac{1 - e^{-i\omega_0 T}}{i} \left(\frac{1}{\omega_0} - \frac{\omega_0}{ \omega_0^2 - \left(\frac{2 \pi}{T}\right)^2} \right), \\
+  & = \frac{1 - e^{-i\omega_0 T}}{i} \left(\frac{ - \left(\frac{2 \pi}{T}\right)^2}{ \omega_0 \left(\omega_0^2 - \left(\frac{2 \pi}{T}\right)^2\right)} \right),\\
+  & = (1 - e^{-i\omega_0 T}) \left(\frac{ i \left(\frac{2 \pi}{T}\right)^2}{ \omega_0 \left(\omega_0^2 - \left(\frac{2 \pi}{T}\right)^2\right)} \right).
+\end{align*}
+$$
+
+Noticing
+
+$$
+\begin{align}
+  1 - e^{-i \omega_0 T} &= 1 - {\rm cos}(\omega_0 T) + i {\rm sin} (\omega_0 T), \\
+ &= 2 {\rm sin}(0.5 \omega_0 T)^2 + i {\rm sin} (\omega_0 T), \\
+ &= 2 {\rm sin}(0.5 \omega_0 T)^2 + 2 i {\rm sin} (0.5 \omega_0 T) {\rm cos}( 0.5 \omega_0 T), \\
+ &= 2 i {\rm sin}(0.5 \omega_0 T) ({\rm cos}( 0.5 \omega_0 T) - i {\rm sin}(0.5 \omega_0 T)), \\
+ &= 2 i {\rm sin}(0.5 \omega_0 T) e^{-0.5 i \omega_0 T},
+\end{align}
+$$
+
+the absolute can be written as
+
+$$
+  \vert U(\omega_0)\vert = 2 {\rm sin}(0.5 \omega_0 T) \left(\frac{ \left(\frac{2 \pi}{T}\right)^2}{ \omega_0 \left(\omega_0^2 - \left(\frac{2 \pi}{T}\right)^2\right)} \right).
+$$
+
+Assuming a short impulse, $\omega_0 T \$
 
 ## Numerical scheme
 
