@@ -122,7 +122,9 @@ pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
+pymdownx.snippets = {}
 
 [project.plugins.mkdocs-audio]
 enabled = true
 audio_type = "wav"
+

@@ -243,13 +243,31 @@ $$
 \end{align}
 $$
 
-the absolute can be written as
+the absolute value can be written as
 
 $$
-  \vert U(\omega_0)\vert = 2 {\rm sin}(0.5 \omega_0 T) \left(\frac{ \left(\frac{2 \pi}{T}\right)^2}{ \omega_0 \left(\omega_0^2 - \left(\frac{2 \pi}{T}\right)^2\right)} \right).
+  \vert U(\omega_0)\vert = 2 {\rm sin}(0.5 \omega_0 T) \left(\frac{ \left(\frac{2 \pi}{T}\right)^2}{ \omega_0 \vert \omega_0^2 - \left(\frac{2 \pi}{T}\right)^2\vert} \right).
 $$
 
-Assuming a short impulse, $\omega_0 T \$
+Assuming a short impulse, $\omega_0 T \ll 2 \pi$, the expression of the absolute value simplifies to
+
+$$
+  \vert U(\omega_0)\vert = T .
+$$
+
+### Normalization modes in the code
+
+The above has been added to the code under the form of two different normalization modes, selectable for a single string.
+
+``` Cpp title="StringProcessorLinear.h"
+enum struct NormalizationMode
+{
+  Off,
+  Resonator, // For long tone close to resonance frequency. Can still saturate if every mode is excited in phase for long.
+  Impulse,   // For short impulses of carateristic duration T.
+  enum_count
+};
+```
 
 ## Numerical scheme
 
