@@ -13,6 +13,7 @@ repo_url = "https://github.com/thomas-risse/ProjectX_docs"
 nav = [
   { "Get started" = "index.md" },
   { "Single linear string" = "linear_string.md" },
+  { "Notes on the coding environment" = "notes_code.md" },
 ]
 
 # extra_css = ["stylesheets/extra.css"]
