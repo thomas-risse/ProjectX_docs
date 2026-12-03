@@ -78,7 +78,7 @@ $$H = \frac{1}{2} \left(\vert\vert \partial_x u \vert\vert^2_{ \frac{4f_0^2}{1 +
 
 ## Equivalent decay time
 
-From a strudy in the Fourier domain, one can show that the system follows an exponential decay of form $A(t, \omega) = A_0 e^{-\eta(\omega) t}$ with
+From a study in the Fourier domain, one can show that the system follows an exponential decay of form $A(t, \omega) = A_0 e^{-\eta(\omega) t}$ with
 
 $$
   \eta(\omega) = \eta_0 + \eta_1 \zeta(\omega), \quad \zeta(\omega) = \frac{\pi^2}{2 \beta} \left(-1 + \sqrt{1 + \frac{\beta(1 + \beta)}{\pi^2 f_0^2} \omega^2}\right).
@@ -148,8 +148,8 @@ $$
 
 ### Resonator use case (sustained excitation close to mode frequencies)
 
-The above has been written for a single mode. If modes are excited well below their caracteristic pulsation, the gain tends toward the DC gain $\frac{A_i}{\omega_i^2}$. For high quality factors, the DC gain is negligible in front of the gain at resonance.
-Also, from our model, $Q \propto \omega$ (in the "brightess" scenario, $\eta_1 = 0$) and ${\rm abs}(H_i(\omega_i)) \propto \frac{1}{\omega_i}$. The amplitude of $A_i$ mainly depends on the spatial extent of the excitation force. For pointwise excitation and listening positions, $A_i$ is equal to the product of the evaluation of the correponding modal shapes at excitation and listening positions. This quantity is upper bounded by $1$.
+The above has been written for a single mode. If modes are excited well below their characteristic pulsation, the gain tends toward the DC gain $\frac{A_i}{\omega_i^2}$. For high quality factors, the DC gain is negligible in front of the gain at resonance.
+Also, from our model, $Q \propto \omega$ (in the "brightest" scenario, $\eta_1 = 0$) and ${\rm abs}(H_i(\omega_i)) \propto \frac{1}{\omega_i}$. The amplitude of $A_i$ mainly depends on the spatial extent of the excitation force. For point-wise excitation and listening positions, $A_i$ is equal to the product of the evaluation of the corresponding modal shapes at excitation and listening positions. This quantity is upper bounded by $1$.
 
 From the previous consideration, and under a sustained excitation of amplitude $1$ close to the resonances of the system, the output displacement can be normalized using the quantity
 
@@ -166,11 +166,11 @@ as an equivalent 1 d.o.f. dynamical system gives
 
 $$
 \begin{equation}
-  \ddot q_i + \frac{\omega_i}{Q_i}\dot q_i + \omega_i^2 q_i = A_i,
+  \ddot q_i + \frac{\omega_i}{Q_i}\dot q_i + \omega_i^2 q_i = A_i u(t),
 \end{equation}
 $$
 
-for which the unit impulse reponse is
+for which the unit impulse response is
 
 $$
 \begin{equation}
@@ -182,7 +182,7 @@ $$
 \end{equation}
 $$
 
-where $\omega_d = \omega_i \sqrt{1 - \frac{1}{4 Q_i^2}}$ is the damping modified angular frequency. Under the assuption that $Q\gg 1$, then $\omega_d \approx \omega_i$ (which is used in the following).
+where $\omega_d = \omega_i \sqrt{1 - \frac{1}{4 Q_i^2}}$ is the damping modified angular frequency. Under the assumption that $Q\gg 1$, then $\omega_d \approx \omega_i$ (which is used in the following).
 Then for any input signal $u(t)$, the displacement can be expressed by the convolution
 
 $$
@@ -203,7 +203,7 @@ For $t> T$, $q$ is thus a decaying sinusoid with initial amplitude
 
 $$ \frac{A_i}{\omega_i}  \int_0^T u(\tau) e^{- i \omega_i \tau} d\tau = \frac{A_i \vert U(\omega_i) \vert}{\omega_i},$$
 
-with $\vert U(\omega_i) \vert$ the fourier transform of the input impulse at the resonance frequency of the system.
+with $\vert U(\omega_i) \vert$ the Fourier transform of the input impulse at the resonance frequency of the system.
 
 ### Fourier transform of the struck-like impulse
 
@@ -268,6 +268,50 @@ enum struct NormalizationMode
   enum_count
 };
 ```
+
+### Numerical testing
+
+First, the amplitude of the displacement obtained from simulation and formulas are compared.
+Excitation and observation points are colocated in the middle of the string.
+A low value of $\beta = 1e-4$ is used, with $T_{60} = 15$s and $brightness = 0.8$ (before log scaling).
+The impulse duration is set to $T = 1e-3$s.
+
+<figure markdown="span">
+
+![Image title](media/normalizationTest/NormalizationImpulse1.png){ width="500" }
+
+<figcaption>Normalization test: output displacement amplitude as a function of fundamental frequency. </figcaption>
+
+</figure>
+
+Both the original formula and the first order approximation for low $\omega_0$ are far from the simulation result.
+Even at low frequencies, the formulas are off by a factor of 2.
+The main hypothesis for this error is that the above equation only considers the first mode, whereas the
+code includes the whole series.
+
+Considering the first order approximation for the first mode, an infinite sum of the predicted amplitude on all the mode yields
+a geometrical suite (with an harmonic string):
+
+$$
+\sum_{i=0}^{\inf} \frac{T}{\omega_i} =
+\sum_{i=0}^{\inf} \frac{T}{\omega_0} \left(\frac{1}{2}\right)^i=
+\frac{T}{\omega_0} \frac{1}{1 - \frac{1}{2}}=
+\frac{2T}{\omega_0}.
+$$
+
+The sum indeed makes appear a factor of 2 in front of the 1 mode only formula. However, looking at the previous figure reveals that
+using the simplified formula quickly overestimates the gain as the frequency goes up. The sum using the second formula can be estimated numerically
+
+<figure markdown="span">
+
+![Image title](media/normalizationTest/NormalizationImpulse2.png){ width="500" }
+
+<figcaption>Normalization test with mode summing: output displacement amplitude as a function of fundamental frequency. </figcaption>
+
+</figure>
+
+Both methods match well at low frequencies but quickly drift away. This is surprising as the derivation of the "complex" method
+was, I thought, mostly made of overestimating assumptions.
 
 ## Numerical scheme
 
