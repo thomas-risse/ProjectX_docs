@@ -26,11 +26,11 @@ Using these parameters, the dynamics of the transverse displacement $u$ writes a
 
 $$
 \begin{equation}
-\left(\mu \partial_t^2 - T \partial_x^2 + EI \partial_x^4 \right) u = -2 \mu (\eta_0 - \eta_1 \partial_x^2) \partial_t u + f_{\rm in},
+\left(\mu \partial_t^2 - T \partial_x^2 + EI \partial_x^4 \right) u = -2 \mu (\eta_0 - \eta_1 \partial_x^2) \partial_t u + f_{\rm ext},
 \end{equation}
 $$
 
-with $f_{\rm in}$ a distributed linear force density. The dynamics fulfill the power balance
+with $f_{\rm ext}$ a distributed linear force density. The dynamics fulfill the power balance
 
 $$
 \begin{equation}
@@ -44,7 +44,7 @@ $$
 \begin{align*}
 & H = \frac{1}{2} \left(\vert\vert \partial_x u \vert\vert^2_T + \vert\vert \partial_x^2 u \vert\vert^2_{EI} + \vert\vert \partial_t u \vert\vert^2_{\mu}\right), \\
 & P_{\rm diss} = - 2 \mu \left( \vert\vert \partial_t u \vert\vert^2_{\eta_0} + \vert\vert \partial_x \partial_t u \vert\vert^2_{\eta_1}\right),                  \\
-& P_{\rm ext} = <\partial_t u, f_{\rm in}>.
+& P_{\rm ext} = <\partial_t u, f_{\rm ext}>.
 \end{align*}
 $$
 
@@ -68,7 +68,7 @@ With the reduced parameter set, the dynamics equation writes
 
 $$
 \begin{equation}
-  \left(\partial_t^2 - \frac{4f_0^2}{1 + \beta} \partial_x^2 + \frac{4 f_0^2 \beta}{\pi^2(1 + \beta)} \partial_x^4 \right) u = -2 (\eta_0 - \eta_1 \partial_x^2) \partial_t u + G f_{\rm in},
+  \left(\partial_t^2 - \frac{4f_0^2}{1 + \beta} \partial_x^2 + \frac{4 f_0^2 \beta}{\pi^2(1 + \beta)} \partial_x^4 \right) u = -2 (\eta_0 - \eta_1 \partial_x^2) \partial_t u + G f_{\rm ext},
 \end{equation}
 $$
 
@@ -319,12 +319,23 @@ We use a standard FDTD scheme. It can be written (on the dimensionless equations
 
 $$
 \begin{equation}
-A q^{n+1} = B q^n + C q^{n-1} + D f_{\rm in}^n
+A q^{n+1} = B q^n + C q^{n-1} + D f_{\rm ext}^n
 \end{equation}
 $$
 
 with
 
 $$
-  A = \left(\frac{1}{dt^2} + \frac{\eta_0}{dt}\right) \mathbb{I}, \quad B = \frac{2 \mathbb I}{dt^2} + \frac{4f_0^2}{1+\beta} D^2 -  \frac{4f_0^2 \beta }{\pi^2 (1 + \beta)}D^4 + \frac{2 \eta_1}{dt} D^2 , \quad C = - \left(\frac{1}{dt^2} - \frac{\eta_0}{dt}\right) \mathbb{I} - \frac{2 \eta_1}{dt} D^2
+  A = \left(\frac{1}{dt^2} + \frac{\eta_0}{dt}\right) \mathbb{I}, \quad B = \frac{2 \mathbb I}{dt^2} + \frac{4f_0^2}{1+\beta} D^2 -  \frac{4f_0^2 \beta }{\pi^2 (1 + \beta)}D^4 + \frac{2 \eta_1}{dt} D^2 , \quad C = - \left(\frac{1}{dt^2} - \frac{\eta_0}{dt}\right) \mathbb{I} - \frac{2 \eta_1}{dt} D^2.
 $$
+
+
+From the above formula, $q^{+1}$ can be written as
+
+$$
+\begin{equation}
+  q^{n+1} = q_{\rm int}^{n+1} + A^{-1} D f_{\rm ext}^n.
+\end{equation}
+$$
+
+This writing is used in updates of point-wise nonlinear connections (with rattles).
