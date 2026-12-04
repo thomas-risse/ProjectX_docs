@@ -102,6 +102,8 @@ This update is therefore explicit. Once $r^{n+\frac{1}{2}}$ is known, $q_{\rm fu
 
 ## Solving with discrete gradient
 
+### Definition
+
 An alternate algorithm can be build around a discrete gradient method. In this case,
 
 $$
@@ -120,6 +122,25 @@ $$
 Several discrete gradient definitions satisfy the previous properties.
 In the following, we detail the resulting algorithm for two choices.
 
+### Generality about solving method
+
+Discrete gradient methods will give result in implicit scheme and necessitate nonlinear system solving.
+For the studied system, they will result in a system of the form
+
+$$
+    q_{\rm full}^{n+1} - q_{\rm full, int}^{n+1} + B f^n(q_{\rm full}^{n+1}) = 0,
+$$
+
+where $f^n$ will depend on the chosen discrete gradient. Subscript $n$ indicates that $f^n$ is
+parametrized by the history (previous states of the system). The associated Jacobian matrix is
+
+$$
+ J = \mathbb I + B f'(q_{\rm full}^{n+1}).
+$$
+
+A standard Newton iteration necessitate one evaluation of the system, and one linear system solve with left-hand matrix $J$.
+The shape of $J$ is that of a diagonal matrix + the shape of $f'$.
+
 ### Midpoint discrete gradient
 
 The midpoint discrete gradient for a given potential $H$ and state $\alpha$ writes
@@ -132,6 +153,50 @@ from its definition, it can be rightly suspected to be a pain to implement, as t
 
 It also suffers from a singularity when $\alpha^{n+1} = \alpha^n$, which must be taken care off numerically.
 
-In the separable Hamiltonian case,
-
 ### Itoh-Abe discrete gradient
+
+The Itoh-Abe discrete gradient writes
+
+$$
+    \begin{equation*}
+  \nabla^d H (\alpha^n, \alpha^{n+1}) = 
+  \begin{bmatrix}
+    \frac{H\left(\alpha^{n+1}_1, \alpha^{n}_2, ..., \alpha^{n}_{N}\right) - H\left(\alpha^n\right)
+    }{ \alpha^{n+1}_1 - \alpha^n_1} \\
+    \frac{H\left(\alpha^{n+1}_1, \alpha^{n+1}_2, ..., \alpha^{n}_{N}\right) - H\left(\alpha^{n+1}_1, \alpha^{n}_2, ..., \alpha^{n}_{N}\right)}{ \alpha^{n+1}_2 -\alpha^n_2} \\
+    \vdots \\
+    \frac{H(\alpha^{n+1}) - H\left(\alpha^{n+1}_1, ..., \alpha^{n+1}_{N-1}, \alpha^{n}_{N}\right)}{ \alpha^{n+1}_{N}-  \alpha^n_{N}} \\
+  \end{bmatrix}.
+\end{equation*}
+$$
+
+It does not require an evaluation of the continuous gradient.
+In its presented form, it is not symmetric ($\nabla^d H (\alpha^n, \alpha^{n+1}) \neq \nabla^d H (\alpha^{n+1}, \alpha^{n})$), meaning that it only allows for first order accuracy.
+However, it can be made symmetric by averaging:
+
+$$
+\nabla^d_{sym} H (\alpha^n, \alpha^{n+1}) = \frac{1}{2}\left(\nabla^d H (\alpha^n, \alpha^{n+1}) + \nabla^d H (\alpha^{n+1}, \alpha^{n})\right).
+$$
+
+If the continuous time Hamiltonian is separable, the Itoh-Abe discrete gradient reduces to
+
+$$
+\begin{equation*}
+\nabla^d H (\alpha^n, \alpha^{n+1}) =
+\begin{bmatrix}
+\frac{H_1\left(\alpha^{n+1}_1\right) - H\left(\alpha_1^n\right)
+}{ \alpha^{n+1}_1 - \alpha^n_1} \\
+\frac{H_2\left(\alpha^{n+1}_2\right) - H\left(\alpha_2^n\right)
+}{ \alpha^{n+1}_2- \alpha^n_2}\\
+\vdots \\
+\frac{H_N\left(\alpha^{n+1}_N\right) - H\left(\alpha_N^n\right)
+}{ \alpha^{n+1}_N- \alpha^n_N}\\
+\end{bmatrix},
+\end{equation*}
+$$
+
+and is naturally symmetric (and thus second order accurate).
+
+<!-- This version is used for collisions in \cite{bilbao2014numerical}, in \cite{bilbao2019large}, \cite{bilbao2014}.
+
+\pagebibliography -->

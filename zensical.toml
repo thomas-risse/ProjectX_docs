@@ -130,3 +130,5 @@ pymdownx.snippets = {}
 enabled = true
 audio_type = "wav"
 
+[project.markdown_extensions."prodockit.bibliography"]
+bib_file = "docs/references.bib"

@@ -49,3 +49,6 @@ xcode/
 
 # zensical build dir
 site/
+
+
+.prodockit
