@@ -49,6 +49,32 @@ $$
     F_c(q, q_s) = \nabla E_c.
 $$
 
+### Rewriting of the Hamiltonian
+
+The Hamiltonian is not separable as a function of the strings and rattle displacements individually.
+It is however separable when written as a function of the individual string-rattle displacement differences. Consider the change of variable
+$$
+\eta = X q_{\rm full}, \quad X =
+\begin{bmatrix}
+-1 & 1 & 0 & 0 & 0 \\\
+-1 & 0 & 1 & 0 & 0  \\\
+-1 & 0 & 0 & \ddots & 0 \\\
+-1 & 0 & 0 & 0 & 1 \\\
+\end{bmatrix} \in \mathbb{R}^{N, N+1}.
+$$
+
+Then,
+
+$$
+    E_c(q, q_s) = \overline E_c(\eta = X q_{\rm full}) = \frac{1}{\alpha_c + 1} \sum_{i=0}^N  \vert (\eta_i - h_{\rm top, i})_{>0} ^{\alpha_c+1} + (-\eta - h_{\rm bottom, i})_{>0} ^{\alpha_c+1} \vert,
+$$
+
+and
+
+$$
+    \nabla E_c(q_{\rm full}) = X^\intercal \nabla \overline E_c(X q_{\rm full}).
+$$
+
 ## Solving with SAV
 
 As a first way to solve the nonlinear connection, SAV can be used. This has the advantage
@@ -196,6 +222,77 @@ $$
 $$
 
 and is naturally symmetric (and thus second order accurate).
+
+### Our case: separable Hamiltonian after a linear change of variable
+
+If the Hamiltonian is separable after a change of variable, as in our case, the above discrete gradient can be modified to (dropping the dependency on previous state in the writing)
+
+$$
+    \begin{equation*}
+f^n(q_{\rm full}^{n+1}) = \nabla^d E_c (q_{\rm full}^n, q_{\rm full}^{n+1}) =
+X^\intercal
+\begin{bmatrix}
+\frac{H_1\left(\eta^{n+1}_1\right) - H\left(\eta_1^n\right)
+}{ \eta^{n+1}_1 - \eta^n_1} \\
+\frac{H_2\left(\eta^{n+1}_2\right) - H\left(\eta_2^n\right)
+}{ \eta^{n+1}_2- \eta^n_2}\\
+\vdots \\
+\frac{H_N\left(\eta^{n+1}_N\right) - H\left(\eta_N^n\right)
+}{ \eta^{n+1}_N- \eta^n_N}\\
+\end{bmatrix}
+= X \overline{\nabla ^d E_c}(\eta^{n+1})
+, \quad \eta^n= X q_{\rm full}^n.
+\end{equation*}
+$$
+
+Choosing this discrete gradient, the Jacobian writes
+
+$$
+    (f^n)' = X^\intercal \overline{\nabla ^d E_c}'(X q_{\rm full}^{n+1}) X,
+$$
+
+where $\overline{\nabla ^d E_c}'$ is the diagonal Jacobian matrix of the separable Hamiltonian discrete gradient.
+
+<!-- $$
+    \overline{\nabla ^d E_c}'(X q_{\rm full}^{n+1}) = 
+    {\rm diag}\left(\nabla^2 \overline E_c (X q_{\rm full}^{n+1}) \right).
+$$ -->
+
+The Jacobian matrix has the shape of $X^\intercal X$, that is a arrowhead matrix.
+
+### Solving procedure
+
+Using the previous D.G., the nonlinear system to solve can first be rewritten on the $n$ interpenetration variables:
+$$
+\begin{align}
+& X\left(q_{\rm full}^{n+1} - q_{\rm full, int}^{n+1} + B f^n(q_{\rm full}^{n+1})\right) = 0, \\\
+\Longleftrightarrow & \eta^{n+1} - \eta^{n+1}_{int} + X B X^\intercal \overline{\nabla ^d E_c}(\eta^{n+1}) = 0,
+\end{align}
+$$
+
+From the definition of $X$, and using the fact that $B$ is diagonal,
+
+$$
+ XBX^\intercal = B_{1, N+1} + B_0 \mathbf 1_N \mathbf 1_N^\intercal,
+$$
+
+which is a rank one perturbation of a diagonal matrix.
+
+The Jacobian is
+
+$$
+\begin{align}
+   J &= I + XBX^\intercal \overline{\nabla ^d E_c}', \\\
+   &= I + \left( B_{1, N+1} + B_0 \mathbf 1_N \mathbf 1_N^\intercal \right) \overline{\nabla ^d E_c}', \\\
+   &= \underbrace{\left( I + B_{1, N+1}  \overline{\nabla ^d E_c}' \right)}_A + B_0 \mathbf 1_N \mathbf 1_N^\intercal  \overline{\nabla ^d E_c}'.
+\end{align}
+$$
+
+and can be inverted explicitly using the Shermann-Morrison formula
+
+$$
+    J^{-1} = A^{-1} - \frac{A^{-1} B_0 \mathbf 1_N \mathbf 1_N^\intercal  \overline{\nabla ^d E_c}' A^{-1}}{1 + B_0 \mathbf 1_N^\intercal  \overline{\nabla ^d E_c}' A^{-1} \mathbf 1_N }
+$$
 
 <!-- This version is used for collisions in \cite{bilbao2014numerical}, in \cite{bilbao2019large}, \cite{bilbao2014}.
 
