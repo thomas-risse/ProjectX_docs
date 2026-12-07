@@ -329,7 +329,6 @@ $$
   A = \left(\frac{1}{dt^2} + \frac{\eta_0}{dt}\right) \mathbb{I}, \quad B = \frac{2 \mathbb I}{dt^2} + \frac{4f_0^2}{1+\beta} D^2 -  \frac{4f_0^2 \beta }{\pi^2 (1 + \beta)}D^4 + \frac{2 \eta_1}{dt} D^2 , \quad C = - \left(\frac{1}{dt^2} - \frac{\eta_0}{dt}\right) \mathbb{I} - \frac{2 \eta_1}{dt} D^2.
 $$
 
-
 From the above formula, $q^{+1}$ can be written as
 
 $$
@@ -339,3 +338,17 @@ $$
 $$
 
 This writing is used in updates of point-wise nonlinear connections (with rattles).
+
+### Power balance
+
+The scheme preserves the discrete power-balance
+
+$$
+  \frac{E^{n+\frac{1}{2}} - E^{n-\frac{1}{2}}}{dt} = - \vert\vert \frac{q^{n+1} - q^{n-1}}{2dt} \vert\vert^2_{2 h \rho A (\eta_0 \mathbb I - \eta_1 D^2) } + \frac{q^{n+1} - q^{n-1}}{2dt}D f_{\rm ext}^n
+$$
+
+with pseudo-energy
+
+$$
+  E^{n+\frac{1}{2}} = \frac{1}{2} \left( \vert\vert \delta_{t+} q^n\vert\vert_{\widetilde M^{-1}} + \vert\vert \mu_{t+} q^n \vert\vert_K \right).
+$$
