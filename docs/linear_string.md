@@ -352,3 +352,18 @@ with pseudo-energy
 $$
   E^{n+\frac{1}{2}} = \frac{1}{2} \left( \vert\vert \delta_{t+} q^n\vert\vert_{\widetilde M^{-1}} + \vert\vert \mu_{t+} q^n \vert\vert_K \right).
 $$
+
+If $f_{\rm ext}^n$ is of the form
+
+$$
+\begin{align}
+f_{\rm ext}^n &= \frac{V(\mu_{t+} q^n) - V(\mu_{t+} q^{n-1})}{\mu_{t+} q^{n} - \mu_{t+} q^{n-1}},\\\
+&= 2 \frac{V^{n+\frac{1}{2}} - V^{n - \frac{1}{2}}}{q^{n+1} - q^{n-1}},
+\end{align}
+$$
+
+then the external forcing term can be rewritten as one arising from a nonlinear potential $V$:
+
+$$
+  \frac{q^{n+1} - q^{n-1}}{2dt}D f_{\rm ext}^n = \frac{V^{n+\frac{1}{2}} - V^{n - \frac{1}{2}}}{dt}.
+$$

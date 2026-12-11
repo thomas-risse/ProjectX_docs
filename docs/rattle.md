@@ -294,6 +294,8 @@ $$
     J^{-1} = A^{-1} - \frac{A^{-1} B_0 \mathbf 1_N \mathbf 1_N^\intercal  \overline{\nabla ^d E_c}' A^{-1}}{1 + B_0 \mathbf 1_N^\intercal  \overline{\nabla ^d E_c}' A^{-1} \mathbf 1_N }
 $$
 
+# Example sounds
+
 <!-- This version is used for collisions in \cite{bilbao2014numerical}, in \cite{bilbao2019large}, \cite{bilbao2014}.
 
 \pagebibliography -->
