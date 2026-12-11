@@ -315,7 +315,7 @@ Different settings corresponding to various values of the rattle boundaries and 
 Using the base settings without connecting the rattle to the string results in the following sound (velocity):
 ![type:audio](./media/rattle/sample_base.wav)
 
-## Linear rattle
+## Zero-length linear rattle
 
 With the additional settings,
 
@@ -343,6 +343,19 @@ rattle.set_alphac(3);
 | ------------- | ----------------------------------------------------------- | ---------------------------------------------------------- |
 | 1e6           | ![type:audio](./media/rattle/sample_zero_length_1e6_01.wav) | ![type:audio](./media/rattle/sample_zero_length_1e6_1.wav) |
 | 1e8           | ![type:audio](./media/rattle/sample_zero_length_1e8_01.wav) | ![type:audio](./media/rattle/sample_zero_length_1e8_1.wav) |
+
+## Symmetric cubic rattle
+
+``` Cpp
+connection.lowerBound = -0.5f;
+connection.higherBound = 0.5f;
+rattle.set_alphac(3);
+```
+
+| $k_c$\\ $mass$ | <div style="width:260px">1</div>                         | <div style="width:260px">1e4</div>                         |
+| -------------- | -------------------------------------------------------- | ---------------------------------------------------------- |
+| 1e6            | ![type:audio](./media/rattle/sample_symmetric_1e6_1.wav) | ![type:audio](./media/rattle/sample_symmetric_1e6_1e4.wav) |
+| 1e8            | ![type:audio](./media/rattle/sample_symmetric_1e8_1.wav) | ![type:audio](./media/rattle/sample_symmetric_1e8_1e4.wav) |
 
 <!-- This version is used for collisions in \cite{bilbao2014numerical}, in \cite{bilbao2019large}, \cite{bilbao2014}.
 
