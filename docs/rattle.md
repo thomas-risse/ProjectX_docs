@@ -296,6 +296,54 @@ $$
 
 # Example sounds
 
+The following sounds are obtained for a single string connected to a single rattle.
+The base set of parameters is as below:
+
+``` Cpp
+float f0 = 80;
+float beta = 2e-4;
+float t60_0 = 15;
+float brightness = 0.7;
+
+connection.position = 0.8;
+
+rattle.set_mass(1);
+rattle.set_kc(1e8);
+```
+
+Different settings corresponding to various values of the rattle boundaries and exponents are explored below.
+Using the base settings without connecting the rattle to the string results in the following sound (velocity):
+![type:audio](./media/rattle/sample_base.wav)
+
+## Linear rattle
+
+With the additional settings,
+
+``` Cpp
+connection.lowerBound = -0.f;
+connection.higherBound = 0.f;
+rattle.set_alphac(1);
+```
+
+the system is fully linear. With the above settings, the output sound is
+![type:audio](./media/rattle/sample_linear_1e8.wav)
+
+Reducing the value of $k_c$ to $1e6$ yields
+![type:audio](./media/rattle/sample_linear_1e6.wav)
+
+## Zero-length cubic rattle
+
+``` Cpp
+connection.lowerBound = -0.f;
+connection.higherBound = 0.f;
+rattle.set_alphac(3);
+```
+
+| $k_c$\\ $Amp$ | <div style="width:260px">0.1</div>                          | <div style="width:260px">1</div>                           |
+| ------------- | ----------------------------------------------------------- | ---------------------------------------------------------- |
+| 1e6           | ![type:audio](./media/rattle/sample_zero_length_1e6_01.wav) | ![type:audio](./media/rattle/sample_zero_length_1e6_1.wav) |
+| 1e8           | ![type:audio](./media/rattle/sample_zero_length_1e8_01.wav) | ![type:audio](./media/rattle/sample_zero_length_1e8_1.wav) |
+
 <!-- This version is used for collisions in \cite{bilbao2014numerical}, in \cite{bilbao2019large}, \cite{bilbao2014}.
 
 \pagebibliography -->
