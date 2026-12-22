@@ -31,7 +31,7 @@ Parameters:
     )
 ```
 
-Displacement:
+<!-- Displacement:
 ![type:audio](./media/singleStringRattle/Displacement1.wav)
 Velocity:
-![type:audio](./media/singleStringRattle/Velocity1.wav)
+![type:audio](./media/singleStringRattle/Velocity1.wav) -->
