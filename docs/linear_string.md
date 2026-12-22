@@ -246,7 +246,7 @@ $$
 the absolute value can be written as
 
 $$
-  \vert U(\omega_0)\vert = 2 {\rm sin}(0.5 \omega_0 T) \left(\frac{ \left(\frac{2 \pi}{T}\right)^2}{ \omega_0 \vert \omega_0^2 - \left(\frac{2 \pi}{T}\right)^2\vert} \right).
+  \vert U(\omega_0)\vert = 2 \vert{\rm sin}(0.5 \omega_0 T)\vert \left(\frac{ \left(\frac{2 \pi}{T}\right)^2}{ \omega_0 \vert \omega_0^2 - \left(\frac{2 \pi}{T}\right)^2\vert} \right).
 $$
 
 Assuming a short impulse, $\omega_0 T \ll 2 \pi$, the expression of the absolute value simplifies to
