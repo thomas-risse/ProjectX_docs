@@ -14,6 +14,7 @@ nav = [
   { "Get started" = "index.md" },
   { "Single linear string" = "linear_string.md" },
   { "Rattle" = "rattle.md" },
+  { "Single string rattle" = "singleStringRattle.md" },
   { "Notes on the coding environment" = "notes_code.md" },
 ]
 
